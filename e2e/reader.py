@@ -100,7 +100,7 @@ class Reader:
         one = lambda name: query.get(name, [""])[0]  # noqa: E731
         answer = await self.signal.list_trades(
             subjects=[meridian.SubjectRef(entity_id=one("subject"))],
-            sources=SourceChoice(named=[one("dataset")]),
+            sources=SourceChoice(named_datasets=[one("dataset")]),
             valid_from_ns=int(one("from") or 0), valid_until_ns=int(one("until") or 0),
             all_series=one("series") == "all")
         return {"trades": [trade_json(t) for t in answer.trades], "unanswered": unanswered(answer)}
