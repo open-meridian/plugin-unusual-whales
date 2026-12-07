@@ -1,7 +1,7 @@
 # meridian-unusual-whales
 
 Unusual Whales' options flow and market data as an Open Meridian data
-plugin, in Python on the open-meridian SDK (0.35.2, contract v29). It runs
+plugin, in Python on the open-meridian SDK (0.38.0, contract 31). It runs
 beside a sidecar in a Meridian deployment and reads the Unusual Whales API
 with the deployment's API token, putting option chains, the option tape and
 off-exchange prints into the deployment's lake. What it may publish and
@@ -112,7 +112,7 @@ and subscribe to comes from the roles `pyproject.toml` declares under
   reports what it reaches (`plugin.report_external_accounts`, at start and
   when that changes), an admin of the plugin links each on its own Manage
   page (`plugin.link_external_account(..., acting_for=request.caller.header)`,
-  the accounts offered from `plugin.read_accounts_for_linking`), and which are
+  the accounts offered from `plugin.list_accounts`), and which are
   linked is the plugin's account scope (`plugin.account_scope()`, its
   `links`), read rather than kept. The template does exactly this: Setup
   links `reference-1`, and the Accounts page opens a statement for a linked
